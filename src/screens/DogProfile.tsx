@@ -13,7 +13,7 @@ export default function DogProfile({ t, dark, toggle, index, back }: { t: Theme;
   const circle: React.CSSProperties = { position: 'absolute', top: 16, width: 44, height: 44, borderRadius: 999, background: t.bg, color: t.text, border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Photo tint={d.tint(t)} t={t} style={{ height: 260, flexShrink: 0 }}>
+      <Photo tint={d.tint(t)} t={t} src={d.photo} alt={d.alt} style={{ height: 260, flexShrink: 0 }}>
         <button type="button" aria-label="Back" onClick={back} style={{ ...circle, left: 16 }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>

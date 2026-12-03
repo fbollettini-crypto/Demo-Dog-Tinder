@@ -89,7 +89,7 @@ export default function Shelter({ t, dark, toggle }: { t: Theme; dark: boolean; 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16 }}>
             {dogs.map((d) => (
               <div key={d.name} style={{ background: t.surface, borderRadius: 20, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                <Photo tint={d.tint(t)} t={t} style={{ height: 140 }} />
+                <Photo tint={d.tint(t)} t={t} src={d.photo} alt={d.alt} style={{ height: 140 }} />
                 <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 4 }}>
                   <span style={{ fontFamily: display, fontWeight: 700, fontSize: 22, letterSpacing: '-0.02em' }}>{d.name}</span>
                   <span style={{ fontSize: 13, color: t.muted }}>{d.info}</span>

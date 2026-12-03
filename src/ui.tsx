@@ -29,10 +29,12 @@ export const Paw = ({ size = 56, color }: { size?: number; color: string }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={color} opacity=".55" aria-hidden="true"><ellipse cx="5.5" cy="10" rx="2" ry="2.6" /><ellipse cx="9.5" cy="5.8" rx="2" ry="2.6" /><ellipse cx="14.5" cy="5.8" rx="2" ry="2.6" /><ellipse cx="18.5" cy="10" rx="2" ry="2.6" /><path d="M12 11c-3 0-6 3.5-6 6 0 2 1.7 2.6 3 2.3 1-.2 1.9-.6 3-.6s2 .4 3 .6c1.3.3 3-.3 3-2.3 0-2.5-3-6-6-6z" /></svg>
 )
 
-/** Photo placeholder: the design's dog photos are uploaded assets, so a tinted block with a paw stands in. */
-export const Photo = ({ tint, t, children, style }: { tint: string; t: Theme; children?: ReactNode; style?: CSSProperties }) => (
-  <div style={{ background: tint, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', ...style }}>
-    <Paw color={t.text} size={72} />
+/** Dog photo on a tinted block. Without a src, a paw stands in. */
+export const Photo = ({ tint, t, src, alt = '', children, style }: { tint: string; t: Theme; src?: string; alt?: string; children?: ReactNode; style?: CSSProperties }) => (
+  <div style={{ background: tint, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden', ...style }}>
+    {src
+      ? <img src={src} alt={alt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 28%', display: 'block' }} />
+      : <Paw color={t.text} size={72} />}
     {children}
   </div>
 )

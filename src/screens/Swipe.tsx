@@ -23,7 +23,7 @@ export default function Swipe({ t, dark, toggle, go, openProfile }: { t: Theme; 
       </header>
       <div style={{ flex: 1, padding: '6px 20px 0', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         <div role="button" tabIndex={0} onClick={() => openProfile(i % dogs.length)} onKeyDown={(e) => e.key === 'Enter' && openProfile(i % dogs.length)} style={{ flex: 1, borderRadius: 24, overflow: 'hidden', display: 'flex', flexDirection: 'column', background: t.surface, minHeight: 0, cursor: 'pointer' }}>
-          <Photo tint={d.tint(t)} t={t} style={{ flex: 1, minHeight: 0 }}>
+          <Photo tint={d.tint(t)} t={t} src={d.photo} alt={d.alt} style={{ flex: 1, minHeight: 0 }}>
             <span style={{ position: 'absolute', right: 14, top: 14, background: t.bg, borderRadius: 999, padding: '6px 12px', fontSize: 13, fontWeight: 600, display: 'flex', gap: 6, alignItems: 'center' }}><span style={{ width: 8, height: 8, borderRadius: 999, background: t.mint }} />{d.distance}</span>
           </Photo>
           <div style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>

@@ -1,5 +1,6 @@
 import { ON, type Theme } from '../theme'
 import { BottomNav, Photo, ThemeButton, display, type Tab } from '../ui'
+import { photoOf } from '../data'
 
 export default function Matches({ t, dark, toggle, go }: { t: Theme; dark: boolean; toggle: () => void; go: (tab: Tab) => void }) {
   const fresh = [{ name: 'Luna', tint: t.sTint, ring: t.sun }, { name: 'Brina', tint: t.mTint, ring: t.mint }, { name: 'Pepe', tint: t.cTint, ring: t.coral }, { name: 'Nina', tint: t.vTint, ring: t.violet }]
@@ -23,7 +24,7 @@ export default function Matches({ t, dark, toggle, go }: { t: Theme; dark: boole
           <div style={{ display: 'flex', gap: 14 }}>
             {fresh.map((m) => (
               <div key={m.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, width: 68 }}>
-                <Photo tint={m.tint} t={t} style={{ width: 64, height: 64, borderRadius: 999, border: `3px solid ${m.ring}`, boxSizing: 'border-box', overflow: 'hidden' }} />
+                <Photo tint={m.tint} t={t} src={photoOf(m.name)} style={{ width: 64, height: 64, borderRadius: 999, border: `3px solid ${m.ring}`, boxSizing: 'border-box', overflow: 'hidden' }} />
                 <span style={{ fontSize: 13, fontWeight: 600 }}>{m.name}</span>
               </div>
             ))}
@@ -33,7 +34,7 @@ export default function Matches({ t, dark, toggle, go }: { t: Theme; dark: boole
           <div style={{ ...label, marginBottom: 6 }}>Conversations</div>
           {chats.map((c) => (
             <div key={c.name} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: `1px solid ${t.border}` }}>
-              <Photo tint={c.tint} t={t} style={{ width: 52, height: 52, borderRadius: 999, flexShrink: 0, overflow: 'hidden' }} />
+              <Photo tint={c.tint} t={t} src={photoOf(c.name.split(' ')[0])} style={{ width: 52, height: 52, borderRadius: 999, flexShrink: 0, overflow: 'hidden' }} />
               <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><span style={{ fontWeight: 600, fontSize: 15 }}>{c.name}</span><span style={{ fontSize: 12, color: t.muted }}>{c.time}</span></div>
                 <span style={{ fontSize: 13, color: t.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.last}</span>
